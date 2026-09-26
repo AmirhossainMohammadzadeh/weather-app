@@ -7,3 +7,4 @@ message.textContent = "Hello world"
 
 console.log(title.textContent);
 console.log(document);
+console.log(title+message);
