@@ -6,3 +6,4 @@ const message = document.querySelector("#message");
 message.textContent = "Hello world"
 
 console.log(title.textContent);
+console.log(document);
