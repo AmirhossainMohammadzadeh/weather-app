@@ -149,13 +149,6 @@ const randomNumber = () => {
 };
 
 
-
-setInterval(() => {
-    const number = randomNumber();
-    const randomObject = weather[number];
-    renderInfo(randomObject);
-}, 10000);
-
 const renderInfo = (e) => {
     const info = document.querySelector("#info");
     info.innerHTML = `   
@@ -171,5 +164,12 @@ const renderInfo = (e) => {
                 </ul>
             </div> `;
 };
+
+
+setInterval(() => {
+    const number = randomNumber();
+    const randomObject = weather[number];
+    renderInfo(randomObject);
+}, 10000);
 
 renderInfo(weather[1]);
