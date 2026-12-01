@@ -5,15 +5,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather-app</title>
-    <script src="./js/app.js" defer></script>
+    <!-- <script src="./js/app.js" defer></script> -->
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/root.css">
+    <link rel="stylesheet" href="./css/Vazirmatn-Variable-font-face.css">
 </head>
 
 <body>
-    <main>
-        <h1 id="title">اپلیکیشن آب‌و‌هوا</h1>
-        <p id="message">درحال آماده‌سازی...</p>
+    <header class="header">
+        <h1 class="title sateTitle">سه‌شنبه 14 شهریور</h1>
+        <div class="searchBox">
+            <input type="text" name="search" id="search" class="searchBar" value="تهران,تهران">
+            <img src="./assets/svg/location-icon.svg" alt="location icon" class="iconSearch">
+        </div>
+    </header>
+    <main class="main">
+        <section class="listBox">
+            <h2 class="title"><img src="./assets/svg/icon-1.svg" alt="" class="icon">پیشبینی روز های آینده</h2>
+            <ul id="" class="list">
+                <li class="li">
+                    <div class="boxTemp"><span class="textMin textWeight">۱۱° حداقل</span><span class="textWeight">۱۸°
+                            حداکثر</span></div><img src="./assets/image/rain.png" alt="rain cloud"
+                        class="conditionImage"><span class="textWeight weekendDay">چهارشنبه</span>
+                </li>
+            </ul>
+        </section>
+        <section>
+            <img src="./assets/image/rain.png" alt="rainy cloud" class="bigIcon">
+            <div class="dataBox">
+                <div class="conditionAndTempBox">
+                    <span class="textWeight temp vert">۱۴°</span>
+                    <span class="textWeight conditionText vert">باران ملایم</span>
+                </div>
+                <ul class="minAndMaxList">
+                    <li class="textWeight textMin">۱۷° حداقل</li>
+                    <li class="textWeight">۲۱° حداکثر</li>
+                </ul>
+            </div>
+        </section>
     </main>
+    <footer>
+        <img src="./assets/svg/Vector-1.svg" class="wave" alt=""></img>
+        <img src="./assets/svg/Vector-2.svg" class="wave" alt=""></img>
+        <img src="./assets/svg/Vector-3.svg" class="wave" alt=""></img>
+        <img src="./assets/svg/Vector.svg" class="wave" alt=""></img>
+    </footer>
 </body>
 
 </html>

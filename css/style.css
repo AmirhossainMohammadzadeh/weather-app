@@ -1,3 +1,186 @@
-.title{
-    color: red;
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: Vazirmatn, Arial, Helvetica, sans-serif;
+    color: rgba(255, 255, 255, 1);
+}
+
+body {
+    padding: 40px;
+    height: 100vh;
+}
+
+.list {
+    list-style: none;
+    margin-top: 40px;
+    width: 784px;
+    height: 360px;
+    opacity: 1;
+    gap: 12px;
+
+}
+
+.list .li {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    width: 784px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 1;
+    margin-top: 10px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    opacity: 1;
+    max-width: 1324px;
+    min-width: 1220px;
+    height: 50px;
+
+}
+
+.main {
+    opacity: 1;
+    display: flex;
+    justify-content: space-between;
+    width: 1324px;
+    height: 448px;
+    gap: 60px;
+    margin-top: 120px;
+
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    margin-left: 6px;
+}
+
+.listBox {
+    background: rgba(255, 255, 255, 0.05);
+    width: 864px;
+    height: 448px;
+    opacity: 1;
+    gap: 20px;
+    border-radius: 16px;
+    padding-top: 20px;
+    padding-right: 40px;
+    padding-bottom: 20px;
+    padding-left: 40px;
+
+}
+
+.title {
+    direction: rtl;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.sateTitle {
+    font-weight: 300;
+    font-style: Light;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0%;
+
+}
+
+.searchBar {
+    width: 418px;
+    height: 50px;
+    opacity: 1;
+    gap: 10px;
+    border-radius: 30px;
+    padding-top: 15px;
+    padding-right: 20px;
+    padding-bottom: 15px;
+    padding-left: 25px;
+    border-width: 1px;
+    border: 1px solid rgba(255, 255, 255, 1);
+    background: none;
+    direction: rtl;
+    font-size: 1rem;
+    padding-right: 45px;
+}
+
+.searchBox {
+    position: relative;
+}
+
+.iconSearch {
+    position: absolute;
+    right: 15px;
+    bottom: 14px;
+}
+
+.textMin {
+    color: rgba(215, 240, 255, 1);
+}
+
+.textWeight {
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: 0%;
+    font-size: 14px;
+}
+
+.boxTemp {
+    width: 200px;
+    height: 22px;
+    display: flex;
+    gap: 48px;
+}
+
+.conditionImage {
+    width: 40px;
+    height: 40px;
+}
+
+.weekendDay {
+    width: 200px;
+    direction: rtl;
+}
+
+.bigIcon {
+    width: 280px;
+    height: 280px;
+}
+
+.temp {
+    font-weight: 700;
+    font-size: 40px;
+}
+
+.vert {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.conditionText {
+    font-weight: 600;
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+.conditionAndTempBox {
+    display: flex;
+    flex-direction: column;
+}
+
+.minAndMaxList {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    margin-top: 30px;
+}
+
+.minAndMaxList li {
+    font-size: 20px;
 }

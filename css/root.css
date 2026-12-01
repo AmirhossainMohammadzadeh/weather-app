@@ -1,0 +1,24 @@
+:root {
+    --background-color: linear-gradient(167.44deg, #0B7DA1 0%, #33AADD 47.38%, #2DC8EA 100%);
+    --vec-color: rgba(255, 255, 255, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-color: linear-gradient(167.44deg, #08244F 0%, #134CB5 47.38%, #0B42AB 100%);
+    }
+}
+
+body {
+    background: var(--background-color);
+    background-repeat: no-repeat;
+}
+
+.wave {
+    left: 0;
+    bottom: 0;
+    position: fixed;
+    opacity: 1;
+    color: var(--vec-color);
+    z-index: -1;
+}
