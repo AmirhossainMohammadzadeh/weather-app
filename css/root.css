@@ -1,11 +1,13 @@
 :root {
     --background-color: linear-gradient(167.44deg, #0B7DA1 0%, #33AADD 47.38%, #2DC8EA 100%);
     --vec-color: rgba(255, 255, 255, 0.05);
+    --location-icon: url("../assets/svg/location-icon-option-light.svg");
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
         --background-color: linear-gradient(167.44deg, #08244F 0%, #134CB5 47.38%, #0B42AB 100%);
+        --location-icon: url("../assets/svg/location-icon-option-darck.svg");
     }
 }
 
@@ -21,4 +23,8 @@ body {
     opacity: 1;
     color: var(--vec-color);
     z-index: -1;
+}
+
+.suggestions {
+    list-style-image: var(--location-icon);
 }

@@ -14,10 +14,12 @@
 <body>
     <header class="header">
         <h1 class="title sateTitle">سه‌شنبه 14 شهریور</h1>
-        <div class="searchBox">
-            <input type="text" name="search" id="search" class="searchBar" value="تهران,تهران">
+        <lable class="searchBox" for="search">
+            <input type="text" name="search" id="search" class="searchBar" value="تهران">
             <img src="./assets/svg/location-icon.svg" alt="location icon" class="iconSearch">
-        </div>
+            <ul class="suggestions" id="suggestions" hidden>
+            </ul>
+        </lable>
     </header>
     <main class="main">
         <section class="listBox">
@@ -28,6 +30,7 @@
         <section id="info">
         </section>
     </main>
+    <div class="darkBackground" id="darkBackground" hidden></div>
     <footer>
         <img src="./assets/svg/Vector-1.svg" class="wave" alt=""></img>
         <img src="./assets/svg/Vector-2.svg" class="wave" alt=""></img>

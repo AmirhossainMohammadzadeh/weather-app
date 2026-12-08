@@ -1,132 +1,33 @@
 const list = document.querySelector("#list");
-// const minMaxText = document.querySelector("#minMaxText")
-// const weather = {
-//     city: "Birjand",
-//     temp: 25 + "°",
-//     condition: "rain",
-//     humidity: 30,
-//     min: 10 + "°",
-//     max: 20 + "°",
-//     day: "جمعه"
-// };
-
-// const weather = [
-//     { day: "چهارشنبه", min: 11, max: 18, condition: "rain" },
-//     { day: "پنجشنبه", min: 12, max: 22, condition: "cloud" },
-//     { day: "جمعه", min: 15, max: 25, condition: "sun" }
-// ];
-
-const weather = [
+const search = document.querySelector("#search");
+const suggestions = document.querySelector("#suggestions");
+const darkBackground = document.querySelector("#darkBackground");
+const cities = [
     {
-        number: 1,
-        day: "شنبه",
-        temp: 18,
-        min: 12,
-        max: 22,
-        condition: "rain",
-        description: "باران ملایم"
+        name: "تهران",
+        today: { day: "شنبه", temp: 18, min: 12, max: 22, condition: "rain", description: "باران ملایم" },
+        forecast: [
+            { day: "یکشنبه", min: 17, max: 28, condition: "sun" },
+            { day: "دوشنبه", min: 15, max: 25, condition: "cloud" },
+            { day: "سه‌شنبه", min: 10, max: 20, condition: "rain" },
+            { day: "چهارشنبه", min: 19, max: 31, condition: "sun" },
+            { day: "پنجشنبه", min: 16, max: 26, condition: "cloud" },
+            { day: "جمعه", min: 9, max: 18, condition: "rain" }
+        ]
     },
     {
-        number: 2,
-        day: "یکشنبه",
-        temp: 24,
-        min: 17,
-        max: 28,
-        condition: "sun",
-        description: "آفتابی"
-    },
-    {
-        number: 3,
-        day: "دوشنبه",
-        temp: 21,
-        min: 15,
-        max: 25,
-        condition: "cloud",
-        description: "نیمه ابری"
-    },
-    {
-        number: 4,
-        day: "سه‌شنبه",
-        temp: 16,
-        min: 10,
-        max: 20,
-        condition: "rain",
-        description: "بارندگی"
-    },
-    {
-        number: 6,
-        day: "چهارشنبه",
-        temp: 27,
-        min: 19,
-        max: 31,
-        condition: "sun",
-        description: "آفتابی و گرم"
-    },
-    {
-        number: 7,
-        day: "پنجشنبه",
-        temp: 22,
-        min: 16,
-        max: 26,
-        condition: "cloud",
-        description: "ابری"
-    },
-    {
-        number: 8,
-        day: "جمعه",
-        temp: 14,
-        min: 9,
-        max: 18,
-        condition: "cloud-angled-rain",
-        description: "باران شدید"
+        name: "بیرجند",
+        today: { day: "شنبه", temp: 10, min: 9, max: 16, condition: "cloud", description: "ابری" },
+        forecast: [
+            { day: "یکشنبه", min: 11, max: 12, condition: "cloud" },
+            { day: "دوشنبه", min: 12, max: 15, condition: "cloud" },
+            { day: "سه‌شنبه", min: 16, max: 20, condition: "sun" },
+            { day: "چهارشنبه", min: 10, max: 12, condition: "rain" },
+            { day: "پنجشنبه", min: 11, max: 14, condition: "cloud" },
+            { day: "جمعه", min: 10, max: 20, condition: "sun" }
+        ]
     }
 ];
-
-// const allowKeys = ["min", "max"];
-
-// const renderCurrent = (label, value) => {
-//     const li = document.createElement("li");
-//     const hr = document.createElement("hr");
-//     li.textContent = `${label} : ${value}`;
-//     list.classList.add("list");
-//     list.append(li);
-//     minMaxText.append(li);
-// };
-
-// const renderWeather = (e) => {
-//     list.innerHTML = "";
-//     for (const [key, value] of Object.entries(e)) {
-//         if (!allowKeys.includes(key)) continue;
-//         renderCurrent(key, value);
-//     }
-// };
-
-// renderWeather(weather);
-
-// const handler = {
-//     set(target, key, value) {
-//         target[key] = value;
-//         renderWeather(proxyWeather);
-//         return true;
-//     }
-// };
-
-// const proxyWeather = new Proxy(weather, handler);
-
-// document.querySelector("#btn").addEventListener("click", () => {
-//     proxyWeather.temp++
-// })
-
-// const filter = weather.map(data => {
-//     return {
-//         day: data.day,
-//         max: data.max
-//     }
-// })
-// console.log(filter);
-
-
-
 const createLi = (e) => {
     const li = document.createElement("li");
     li.classList.add("li");
@@ -140,14 +41,57 @@ const createLi = (e) => {
                         `;
     list.append(li)
 };
-weather.forEach(data => {
-    createLi(data);
-});
 
-const randomNumber = () => {
-    return Math.floor(Math.random() * weather.length);
+const showCity = () => {
+    const value = search.value.trim();
+    list.innerHTML = "";
+    if (!value) return;
+    cities.forEach(data => {
+        if (!data.name.includes(value)) return;
+        data.forecast.forEach(future => {
+            createLi(future);
+        })
+        renderInfo(data.today);
+    });
 };
 
+let timer;
+let timer2;
+search.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(showCity, 1000);
+});
+
+const createOption = (e) => {
+    const createLi = document.createElement("li");
+    createLi.textContent = e;
+    createLi.classList.add("li", "option");
+    suggestions.append(createLi);
+    createLi.addEventListener("click", () => {
+        search.value = "";
+        search.value = e;
+        showCity(e);
+        suggestions.hidden = true;
+        darkBackground.hidden = true;
+    });
+};
+
+search.addEventListener("click", () => {
+    suggestions.hidden = false;
+    darkBackground.hidden = false;
+    suggestions.innerHTML = "";
+    cities.forEach(data => {
+        createOption(data.name);
+    });
+});
+const hidden = () => {
+    suggestions.hidden = true;
+    darkBackground.hidden = true;
+};
+search.addEventListener("blur", () => {
+    clearTimeout(timer2);
+    timer2 = setTimeout(hidden, 200);
+});
 
 const renderInfo = (e) => {
     const info = document.querySelector("#info");
@@ -165,11 +109,4 @@ const renderInfo = (e) => {
             </div> `;
 };
 
-
-setInterval(() => {
-    const number = randomNumber();
-    const randomObject = weather[number];
-    renderInfo(randomObject);
-}, 10000);
-
-renderInfo(weather[1]);
+showCity();

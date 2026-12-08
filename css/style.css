@@ -112,10 +112,12 @@ body {
     direction: rtl;
     font-size: 1rem;
     padding-right: 45px;
+    z-index: 2;
 }
 
 .searchBox {
     position: relative;
+    z-index: 2;
 }
 
 .iconSearch {
@@ -187,4 +189,56 @@ body {
 
 .minAndMaxList li {
     font-size: 20px;
+}
+
+.suggestions {
+    width: 418px;
+    padding-top: 15px;
+    padding-right: 20px;
+    padding-bottom: 15px;
+    padding-left: 20px;
+    direction: rtl;
+    top: 55px;
+    border-radius: 16px;
+    overflow-y: auto;
+    background: rgba(254, 254, 254, 1);
+    box-shadow: 0px 2px 5px 0px rgba(38, 51, 77, 0.2);
+    z-index: 2;
+    position: absolute;
+    list-style-position: inside;
+}
+
+.suggestions::-webkit-scrollbar {
+    display: none;
+}
+
+.darkBackground {
+    background: rgba(0, 0, 0, 0.297);
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    position: fixed;
+}
+
+.option {
+    color: rgb(0, 0, 0);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.option:last-child {
+    border: none;
+}
+
+.option:hover {
+    background: rgba(18, 74, 174, 0.05);
 }
