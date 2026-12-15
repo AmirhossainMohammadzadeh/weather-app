@@ -6,6 +6,7 @@ const loading = document.querySelector("#loading");
 const main = document.querySelector("#main");
 const errorText = document.querySelector("#errorText");
 let isLoading = false;
+
 const weatherMap = {
     0: { label: "آسمان صاف", condition: "clear" },
     1: { label: "عمدتاً صاف", condition: "clear" },
