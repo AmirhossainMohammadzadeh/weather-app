@@ -21,7 +21,13 @@
             </ul>
         </lable>
     </header>
-    <main class="main">
+    <div class="loadingBox loadingBoxHidden center" id="loading">
+        <img src="./assets/svg/loading.svg" alt="loading icon">
+    </div>
+    <div class="error center" id="errorText" hidden>
+        <p>داده‌ای یافت نشد...</p>
+    </div>
+    <main class="main" id="main" hidden>
         <section class="listBox">
             <h2 class="title"><img src="./assets/svg/icon-1.svg" alt="" class="icon">پیشبینی روز های آینده</h2>
             <ul id="list" class="list">

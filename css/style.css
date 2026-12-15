@@ -242,3 +242,46 @@ body {
 .option:hover {
     background: rgba(18, 74, 174, 0.05);
 }
+
+.loadingBox {
+    animation: identifier 1s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.center {
+    width: 100px;
+    height: 100px;
+    top: 372px;
+    left: 670px;
+    position: fixed;
+}
+
+.loadingBoxHidden {
+    display: none;
+}
+
+.hidden {
+    opacity: 0;
+}
+
+.error {
+    width: 100%;
+    left: 420px;
+    font-size: 5rem;
+}
+
+.error p {
+    color: rgb(201, 5, 5);
+}
+
+@keyframes identifier {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
