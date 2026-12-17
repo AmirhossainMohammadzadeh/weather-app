@@ -1,8 +1,179 @@
-console.log("cheking for connection");
+const list = document.querySelector("#list");
+const search = document.querySelector("#search");
+const suggestions = document.querySelector("#suggestions");
+const darkBackground = document.querySelector("#darkBackground");
+const loading = document.querySelector("#loading");
+const main = document.querySelector("#main");
+const errorText = document.querySelector("#errorText");
+let isLoading = false;
 
-const title = document.querySelector("#title");
-title.classList.add("title")
-const message = document.querySelector("#message");
-message.textContent = "Hello world"
+const weatherMap = {
+    0: { label: "آسمان صاف", condition: "clear" },
+    1: { label: "عمدتاً صاف", condition: "clear" },
+    2: { label: "نیمه ابری", condition: "cloud" },
+    3: { label: "ابری", condition: "cloud" },
+    45: { label: "مه", condition: "fog" },
+    48: { label: "مه با شبنم یخ‌زده", condition: "fog" },
+    51: { label: "نم‌نم باران سبک", condition: "rain" },
+    53: { label: "نم‌نم باران متوسط", condition: "rain" },
+    55: { label: "نم‌نم باران شدید", condition: "rain" },
+    56: { label: "نم‌نم باران یخ‌زده سبک", condition: "rain" },
+    57: { label: "نم‌نم باران یخ‌زده شدید", condition: "rain" },
+    61: { label: "باران سبک", condition: "rain" },
+    63: { label: "باران متوسط", condition: "rain" },
+    65: { label: "باران شدید", condition: "rain" },
+    66: { label: "باران یخ‌زده سبک", condition: "rain" },
+    67: { label: "باران یخ‌زده شدید", condition: "rain" },
+    71: { label: "برف سبک", condition: "snow" },
+    73: { label: "برف متوسط", condition: "snow" },
+    75: { label: "برف شدید", condition: "snow" },
+    77: { label: "دانه‌های برف", condition: "snow" },
+    80: { label: "رگبار باران سبک", condition: "rain" },
+    81: { label: "رگبار باران متوسط", condition: "rain" },
+    82: { label: "رگبار باران شدید", condition: "rain" },
+    85: { label: "رگبار برف سبک", condition: "snow" },
+    86: { label: "رگبار برف شدید", condition: "snow" },
+    95: { label: "رعد و برق", condition: "thunder" },
+    96: { label: "رعد و برق با تگرگ سبک", condition: "thunder" },
+    99: { label: "رعد و برق با تگرگ شدید", condition: "thunder" }
+};
 
-console.log(title.textContent);
+const cities = ["بیرجند", "تهران", "ایلام", "مشهد"]
+
+const createLi = (e) => {
+    const weatherCode = e.daily.weather_code;
+    list.innerHTML = "";
+    weatherCode.forEach((element, index) => {
+        if (index === 0) return;
+        const dateStr = e.daily.time[index];
+        const date = new Date(dateStr + "T12:00:00")
+        const weather = weatherMap[element] ?? { label: "نامشخص", condition: "unknown" };
+        const li = document.createElement("li");
+        li.classList.add("li");
+        li.innerHTML = `
+                <div class="boxTemp">
+                    <span class="textMin textWeight">${e.daily.temperature_2m_min[index]}° حداقل</span>
+                    <span class="textWeight">${e.daily.temperature_2m_max[index]}° حداکثر</span>
+                </div>
+                    <img src="./assets/image/${weather.condition}.png" alt="${weather.condition}" class="conditionImage">
+                    <span class="textWeight weekendDay">${date.toLocaleDateString("fa-IR", { weekday: "long" })}</span>
+                        `;
+        list.append(li)
+    });
+};
+
+let timer;
+let timer2;
+search.addEventListener("input", () => {
+    const searchValue = search.value.trim();
+    suggestions.innerHTML = "";
+    createOption(searchValue);
+    if (searchValue === "") {
+        suggestions.innerHTML = "";
+        cities.forEach(city => {
+            createOption(city)
+        });
+    }
+});
+
+const createOption = (e) => {
+    const createLi = document.createElement("li");
+    createLi.textContent = e;
+    createLi.classList.add("li", "option");
+    suggestions.append(createLi);
+    createLi.addEventListener("click", () => {
+        search.value = "";
+        search.value = e;
+        searchCity(e);
+        suggestions.hidden = true;
+        darkBackground.hidden = true;
+    });
+};
+
+search.addEventListener("click", () => {
+    suggestions.hidden = false;
+    darkBackground.hidden = false;
+    suggestions.innerHTML = "";
+
+});
+const hidden = () => {
+    suggestions.hidden = true;
+    darkBackground.hidden = true;
+};
+search.addEventListener("blur", () => {
+    clearTimeout(timer2);
+    timer2 = setTimeout(hidden, 200);
+});
+
+const renderInfo = (e) => {
+    const info = document.querySelector("#info");
+    const weatherCode = e.current.weather_code;
+    const weather = weatherMap[weatherCode] ?? { label: "نامشخص", condition: "unknown" };
+    info.innerHTML = `   
+            <img src="./assets/svg/${weather.condition}.svg" alt="${weather.condition} cloud" class="bigIcon">
+            <div class="dataBox">
+                <div class="conditionAndTempBox">
+                    <span class="textWeight temp vert">${e.current.temperature_2m}°</span>
+                    <span class="textWeight conditionText vert">${weather.label}</span>
+                </div>
+                <ul class="minAndMaxList">
+                    <li class="textWeight textMin">${e.daily.temperature_2m_min[0]}° حداقل</li>
+                    <li class="textWeight">${e.daily.temperature_2m_max[0]}° حداکثر</li>
+                </ul>
+            </div> `;
+};
+
+
+async function weatherAPI(city) {
+    if (isLoading) return;
+    isLoading = true;
+    loading.classList.remove("loadingBoxHidden");
+    main.classList.add("hidden");
+    try {
+        const params = new URLSearchParams({
+            latitude: city.latitude,
+            longitude: city.longitude,
+            current: "temperature_2m,weather_code",
+            daily: "temperature_2m_min,temperature_2m_max,weather_code",
+            timezone: "auto",
+            forecast_days: 7
+        });
+        const url = "https://api.open-meteo.com/v1/forecast?" + params;
+
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error("HTTP" + response.status);
+        }
+        const data = await response.json();
+        renderInfo(data);
+        createLi(data);
+    } catch (error) {
+        errorText.hidden = false;
+    } finally {
+        loading.classList.add("loadingBoxHidden");
+        main.classList.remove("hidden");
+        isLoading = false;
+        errorText.hidden = true;
+    }
+}
+
+async function searchCity(e) {
+    if (!e) return;
+    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(e)}&count=1&language=fa`;
+    const geoResponse = await fetch(geoUrl);
+    const geoData = await geoResponse.json();
+
+    if (!geoData.results || !geoData.results.length) {
+        geoData = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(e)}&count=1&language=en`)).json();
+    }
+
+    if (!geoData.results || geoData.results.length === 0) {
+        console.log("شهر پیدا نشد");
+        return;
+    }
+
+    const city = geoData.results[0];
+    weatherAPI(city);
+}
+
+searchCity("تهران");
