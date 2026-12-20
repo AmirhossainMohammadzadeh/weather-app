@@ -4,11 +4,10 @@
     --location-icon: url("../assets/svg/location-icon-option-light.svg");
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background-color: linear-gradient(167.44deg, #08244F 0%, #134CB5 47.38%, #0B42AB 100%);
-        --location-icon: url("../assets/svg/location-icon-option-darck.svg");
-    }
+body.night {
+
+    --background-color: linear-gradient(167.44deg, #08244F 0%, #134CB5 47.38%, #0B42AB 100%);
+    --location-icon: url("../assets/svg/location-icon-option-darck.svg");
 }
 
 body {

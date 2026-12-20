@@ -84,6 +84,7 @@ const createOption = (e) => {
     createLi.addEventListener("click", () => {
         search.value = "";
         search.value = e;
+        localStorage.setItem("city", e);
         searchCity(e);
         suggestions.hidden = true;
         darkBackground.hidden = true;
@@ -123,10 +124,26 @@ const renderInfo = (e) => {
             </div> `;
 };
 
+const dateTime = (hour) => {
+    return (hour >= 6 && hour < 18) ? "day" : "night";
+};
+const theme = () => {
+    const dateHours = new Date().getHours();
+    if (dateTime(dateHours) === "day") {
+        document.body.classList.remove("night");
+    } else {
 
+        document.body.classList.add("night");
+    }
+};
+theme();
+setInterval(() => {
+    theme();
+}, 60000);
 async function weatherAPI(city) {
     if (isLoading) return;
     isLoading = true;
+    errorText.hidden = true;
     loading.classList.remove("loadingBoxHidden");
     main.classList.add("hidden");
     try {
@@ -139,7 +156,6 @@ async function weatherAPI(city) {
             forecast_days: 7
         });
         const url = "https://api.open-meteo.com/v1/forecast?" + params;
-
         const response = await fetch(url);
         if (!response.ok) {
             throw new Error("HTTP" + response.status);
@@ -153,27 +169,31 @@ async function weatherAPI(city) {
         loading.classList.add("loadingBoxHidden");
         main.classList.remove("hidden");
         isLoading = false;
-        errorText.hidden = true;
     }
 }
-
-async function searchCity(e) {
-    if (!e) return;
-    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(e)}&count=1&language=fa`;
+async function createULRCitySearch(cityName) {
+    if (!cityName) return;
+    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=fa`;
     const geoResponse = await fetch(geoUrl);
-    const geoData = await geoResponse.json();
+    let geoData = await geoResponse.json();
 
     if (!geoData.results || !geoData.results.length) {
-        geoData = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(e)}&count=1&language=en`)).json();
+        geoData = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=en`)).json();
     }
 
     if (!geoData.results || geoData.results.length === 0) {
         console.log("شهر پیدا نشد");
         return;
     }
-
     const city = geoData.results[0];
-    weatherAPI(city);
+    return city;
 }
 
-searchCity("تهران");
+const searchCity = async (e) => {
+    const city = await createULRCitySearch(e);
+    if (!city) return;
+    if (city) weatherAPI(city);
+};
+
+const savedCity = localStorage.getItem("city") || "تهران";
+searchCity(savedCity);
