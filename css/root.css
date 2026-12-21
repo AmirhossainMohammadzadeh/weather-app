@@ -73,13 +73,12 @@ body {
         border-bottom: 1px solid var(--bottom-line-color);
     }
 
-    .header {
-        height: 91px;
+    .searchBar::placeholder {
+        color: rgba(0, 0, 0, 0.447);
     }
 
-
-    .textMin {
-        margin-inline-end: 20px;
+    .header {
+        height: 91px;
     }
 
     .main {

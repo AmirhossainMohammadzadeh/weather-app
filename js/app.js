@@ -54,17 +54,16 @@ const dateTiteleShow = () => {
   const dayNumber = dateTow.find((object) => object.type === "day").value;
   const weekDay = dateTow.find((object) => object.type === "weekday").value;
   const monthName = dateTow.find((object) => object.type === "month").value;
-  const yearNumber = dateTow.find((object) => object.type === "year").value;
   return (weekendTitle.textContent = `${weekDay} ${dayNumber} ${monthName}`);
 };
 dateTiteleShow();
 
-const createLi = (e) => {
-  const weatherCode = e.daily.weather_code;
+const createLi = (array) => {
+  const weatherCode = array.daily.weather_code;
   list.innerHTML = "";
   weatherCode.forEach((element, index) => {
     if (index === 0) return;
-    const dateStr = e.daily.time[index];
+    const dateStr = array.daily.time[index];
     const date = new Date(dateStr + "T12:00:00");
     const weather = weatherMap[element] ?? {
       label: "نامشخص",
@@ -74,8 +73,8 @@ const createLi = (e) => {
     li.classList.add("li");
     li.innerHTML = `
                 <div class="boxTemp">
-                    <span class="textMin textWeight">${e.daily.temperature_2m_min[index]}° حداقل</span>
-                    <span class="textWeight">${e.daily.temperature_2m_max[index]}° حداکثر</span>
+                    <span class="textMin textWeight">${array.daily.temperature_2m_min[index]}° حداقل</span>
+                    <span class="textWeight">${array.daily.temperature_2m_max[index]}° حداکثر</span>
                 </div>
                     <img src="./assets/image/${weather.condition}.png" alt="${weather.condition}" class="conditionImage">
                     <span class="textWeight weekendDay">${date.toLocaleDateString("fa-IR", { weekday: "long" })}</span>
@@ -88,25 +87,24 @@ let timer2;
 search.addEventListener("input", () => {
   const searchValue = search.value.trim();
   suggestions.innerHTML = "";
-  createOption(searchValue);
-  if (searchValue === "") {
-    suggestions.innerHTML = "";
-    cities.forEach((city) => {
-      createOption(city);
-    });
-  }
+  let filteredCities = cities.filter((cityName) => {
+    return cityName.includes(searchValue);
+  });
+  filteredCities.forEach((cityName) => {
+    createOption(cityName);
+  });
 });
 
-const createOption = (e) => {
+const createOption = (cityName) => {
   const createLi = document.createElement("li");
-  createLi.textContent = e;
+  createLi.textContent = cityName;
   createLi.classList.add("li", "option");
   suggestions.append(createLi);
   createLi.addEventListener("click", () => {
     search.value = "";
-    search.value = e;
-    localStorage.setItem("city", e);
-    searchCity(e);
+    search.value = cityName;
+    localStorage.setItem("city", cityName);
+    searchCity(cityName);
     suggestions.hidden = true;
     darkBackground.hidden = true;
   });
@@ -115,7 +113,6 @@ const createOption = (e) => {
 search.addEventListener("click", () => {
   suggestions.hidden = false;
   darkBackground.hidden = false;
-  suggestions.innerHTML = "";
 });
 const hidden = () => {
   suggestions.hidden = true;
@@ -126,9 +123,9 @@ search.addEventListener("blur", () => {
   timer2 = setTimeout(hidden, 200);
 });
 
-const renderInfo = (e) => {
+const renderInfo = (APIObject) => {
   const info = document.querySelector("#info");
-  const weatherCode = e.current.weather_code;
+  const weatherCode = APIObject.current.weather_code;
   const weather = weatherMap[weatherCode] ?? {
     label: "نامشخص",
     condition: "unknown",
@@ -137,12 +134,12 @@ const renderInfo = (e) => {
             <img src="./assets/svg/${weather.condition}.svg" alt="${weather.condition} cloud" class="bigIcon">
             <div class="dataBox">
                 <div class="conditionAndTempBox">
-                    <span class="textWeight temp vert">${e.current.temperature_2m}°</span>
+                    <span class="textWeight temp vert">${APIObject.current.temperature_2m}°</span>
                     <span class="textWeight conditionText vert">${weather.label}</span>
                 </div>
                 <ul class="minAndMaxList">
-                    <li class="textWeight textMin">${e.daily.temperature_2m_min[0]}° حداقل</li>
-                    <li class="textWeight">${e.daily.temperature_2m_max[0]}° حداکثر</li>
+                    <li class="textWeight textMin">${APIObject.daily.temperature_2m_min[0]}° حداقل</li>
+                    <li class="textWeight">${APIObject.daily.temperature_2m_max[0]}° حداکثر</li>
                 </ul>
             </div> `;
 };
@@ -162,6 +159,35 @@ theme();
 setInterval(() => {
   theme();
 }, 60000);
+
+async function createULRCitySearch(cityName) {
+  if (!cityName) return;
+  const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=fa`;
+  try {
+    const geoResponse = await fetch(geoUrl);
+    if (!geoResponse.ok) return;
+    let geoData = await geoResponse.json();
+
+    if (!geoData.results || !geoData.results.length) {
+      const geoResponseEnglish = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=en`,
+      );
+      if (!geoResponseEnglish.ok) return;
+      geoData = await geoResponseEnglish.json();
+    }
+
+    if (!geoData.results || geoData.results.length === 0) {
+      console.log("شهر پیدا نشد");
+      return;
+    }
+    const city = geoData.results[0];
+    return city;
+  } catch (error) {
+    console.error(error);
+    return;
+  }
+}
+
 async function weatherAPI(city) {
   if (isLoading) return;
   isLoading = true;
@@ -193,33 +219,14 @@ async function weatherAPI(city) {
     isLoading = false;
   }
 }
-async function createULRCitySearch(cityName) {
-  if (!cityName) return;
-  const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=fa`;
-  const geoResponse = await fetch(geoUrl);
-  let geoData = await geoResponse.json();
 
-  if (!geoData.results || !geoData.results.length) {
-    geoData = await (
-      await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=en`,
-      )
-    ).json();
-  }
-
-  if (!geoData.results || geoData.results.length === 0) {
-    console.log("شهر پیدا نشد");
-    return;
-  }
-  const city = geoData.results[0];
-  return city;
-}
-
-const searchCity = async (e) => {
-  const city = await createULRCitySearch(e);
+const searchCity = async (URL) => {
+  const city = await createULRCitySearch(URL);
   if (!city) return;
-  if (city) weatherAPI(city);
+  weatherAPI(city);
 };
 
 const savedCity = localStorage.getItem("city") || "تهران";
+search.value = savedCity;
+search.placeholder = savedCity;
 searchCity(savedCity);
