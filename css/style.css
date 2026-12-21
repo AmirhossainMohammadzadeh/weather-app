@@ -14,7 +14,9 @@ body {
 .list {
     list-style: none;
     margin-top: 40px;
-    width: 784px;
+    width: 100%;
+    max-width: 784px;
+    min-width: 324px;
     height: 360px;
     opacity: 1;
     gap: 12px;
@@ -26,12 +28,14 @@ body {
     border-top: none;
     border-right: none;
     border-left: none;
-    width: 784px;
+    width: 100%;
+    max-width: 784px;
+    min-width: 320px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    opacity: 1;
+    gap: 10px;
     margin-top: 10px;
 }
 
@@ -43,18 +47,15 @@ body {
     display: flex;
     justify-content: space-between;
     opacity: 1;
-    max-width: 1324px;
-    min-width: 1220px;
+    max-width: 100%;
+    min-width: 320px;
     height: 50px;
 
 }
 
 .main {
-    opacity: 1;
     display: flex;
     justify-content: space-between;
-    width: 1324px;
-    height: 448px;
     gap: 60px;
     margin-top: 120px;
 
@@ -68,16 +69,12 @@ body {
 
 .listBox {
     background: rgba(255, 255, 255, 0.05);
-    width: 864px;
+    width: 100%;
+    max-width: 824px;
+    min-width: 320px;
     height: 448px;
-    opacity: 1;
-    gap: 20px;
     border-radius: 16px;
-    padding-top: 20px;
-    padding-right: 40px;
-    padding-bottom: 20px;
-    padding-left: 40px;
-
+    padding: 20px 40px;
 }
 
 .title {
@@ -97,20 +94,18 @@ body {
 }
 
 .searchBar {
-    width: 418px;
+    width: 100%;
+    max-width: 418px;
+    min-width: 218px;
     height: 50px;
-    opacity: 1;
-    gap: 10px;
     border-radius: 30px;
-    padding-top: 15px;
-    padding-right: 20px;
-    padding-bottom: 15px;
-    padding-left: 25px;
+    padding: 15px 20px 15px 25px;
     border-width: 1px;
     border: 1px solid rgba(255, 255, 255, 1);
     background: none;
     direction: rtl;
     font-size: 1rem;
+    outline: none;
     padding-right: 45px;
     z-index: 2;
 }
@@ -150,7 +145,8 @@ body {
 }
 
 .weekendDay {
-    width: 200px;
+    max-width: 200px;
+    min-width: 20px;
     direction: rtl;
 }
 
@@ -192,11 +188,9 @@ body {
 }
 
 .suggestions {
-    width: 418px;
-    padding-top: 15px;
-    padding-right: 20px;
-    padding-bottom: 15px;
-    padding-left: 20px;
+    max-width: 418px;
+    min-width: 270px;
+    padding: 15px 20px;
     direction: rtl;
     top: 55px;
     border-radius: 16px;
@@ -253,8 +247,10 @@ body {
 .center {
     width: 100px;
     height: 100px;
-    top: 372px;
-    left: 670px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     position: fixed;
 }
 
@@ -274,6 +270,20 @@ body {
 
 .error p {
     color: rgb(201, 5, 5);
+}
+
+.footer {
+    width: 100%;
+}
+
+.wave {
+    width: 100%;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 @keyframes identifier {

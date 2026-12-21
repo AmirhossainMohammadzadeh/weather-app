@@ -2,12 +2,14 @@
     --background-color: linear-gradient(167.44deg, #0B7DA1 0%, #33AADD 47.38%, #2DC8EA 100%);
     --vec-color: rgba(255, 255, 255, 0.05);
     --location-icon: url("../assets/svg/location-icon-option-light.svg");
+    --bottom-line-color: rgba(51, 174, 223, 1);
 }
 
 body.night {
 
     --background-color: linear-gradient(167.44deg, #08244F 0%, #134CB5 47.38%, #0B42AB 100%);
     --location-icon: url("../assets/svg/location-icon-option-darck.svg");
+    --bottom-line-color: rgba(18, 74, 174, 1);
 }
 
 body {
@@ -26,4 +28,62 @@ body {
 
 .suggestions {
     list-style-image: var(--location-icon);
+}
+
+@media (max-width: 768px) and (min-width: 0) {
+    .textWeight {
+        font-size: 12px;
+    }
+
+    .listBox {
+        padding: 5px;
+    }
+
+    body {
+        padding: 10px;
+        height: auto;
+    }
+
+    .darkBackground {
+        background-color: rgb(255, 255, 255);
+    }
+
+    header {
+        flex-direction: column-reverse;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .suggestions {
+        box-shadow: none;
+    }
+
+    .boxTemp {
+        gap: 0;
+        width: auto;
+    }
+
+    .searchBar:focus-visible {
+        color: rgb(0, 0, 0);
+        border-radius: 0;
+        border-top: none;
+        border-right: none;
+        border-left: none;
+        border-bottom: 1px solid var(--bottom-line-color);
+    }
+
+    .header {
+        height: 91px;
+    }
+
+
+    .textMin {
+        margin-inline-end: 20px;
+    }
+
+    .main {
+        flex-direction: column-reverse;
+        margin-top: 20px;
+    }
 }
