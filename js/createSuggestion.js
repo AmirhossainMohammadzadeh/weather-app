@@ -1,7 +1,5 @@
-import { search } from "./callTags.js";
-import { suggestions } from "./callTags.js";
-import { darkBackground } from "./callTags.js";
-
+import { search, darkBackground, suggestions } from "./callTags.js";
+import { searchCity } from "./searchCity.js";
 export const createOption = (cityName) => {
   const createLi = document.createElement("li");
   createLi.textContent = cityName;

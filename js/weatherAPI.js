@@ -1,10 +1,8 @@
 import { createLi as li } from "./createLi.js";
 import { renderInfo as info } from "./renderInfo.js";
-import { loading } from "./callTags.js";
-import { main } from "./callTags.js";
-import { errorText } from "./callTags.js";
-import { apiController } from "./callTags.js";
+import { main, errorText, loading } from "./callTags.js";
 
+let apiController;
 export async function weatherAPI(city) {
   errorText.hidden = true;
   loading.classList.remove("loadingBoxHidden");

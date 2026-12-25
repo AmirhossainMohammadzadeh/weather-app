@@ -5,8 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather-app</title>
-    <script src="./js/searchBar.js" type="module" defer></script>
-    <script src="./js/callTags.js" type="module" defer></script>
     <script src="./js/app.js" type="module" defer></script>
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/root.css">
@@ -16,12 +14,12 @@
 <body>
     <header class="header">
         <h1 class="title sateTitle" id="weekendTitle"></h1>
-        <lable class="searchBox" for="search">
+        <label class="searchBox" for="search">
             <input type="search" name="search" id="search" class="searchBar">
             <img src="./assets/svg/location-icon.svg" alt="location icon" class="iconSearch">
             <ul class="suggestions" id="suggestions" hidden>
             </ul>
-        </lable>
+        </label>
     </header>
     <div class="loadingBox loadingBoxHidden center" id="loading">
         <img src="./assets/svg/loading.svg" alt="loading icon">

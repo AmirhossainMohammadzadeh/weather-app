@@ -1,5 +1,4 @@
-import { geoController } from "./callTags.js";
-
+let geoController;
 export async function geoSearch(cityName) {
   if (!cityName) throw new Error(`please complete your field`);
   if (geoController) {

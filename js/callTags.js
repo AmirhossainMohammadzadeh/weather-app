@@ -7,6 +7,3 @@ export const loading = document.getElementById("loading");
 export const main = document.getElementById("main");
 export const errorText = document.getElementById("errorText");
 export const weekendTitle = document.getElementById("weekendTitle");
-export let timer2;
-export let apiController;
-export let geoController;
