@@ -1,0 +1,12 @@
+export const list = document.getElementById("list");
+export const suggestions = document.getElementById("suggestions");
+export const info = document.getElementById("info");
+export const search = document.getElementById("search");
+export const darkBackground = document.getElementById("darkBackground");
+export const loading = document.getElementById("loading");
+export const main = document.getElementById("main");
+export const errorText = document.getElementById("errorText");
+export const weekendTitle = document.getElementById("weekendTitle");
+export let timer2;
+export let apiController;
+export let geoController;
