@@ -1,8 +1,16 @@
-console.log("cheking for connection");
+import { dateTitleShow as weekend } from "./dateTime.js";
+import { searchCity } from "./searchCity.js";
+import { theme } from "./theme.js";
+import { search } from "./callTags.js";
+import "./searchBar.js";
 
-const title = document.querySelector("#title");
-title.classList.add("title")
-const message = document.querySelector("#message");
-message.textContent = "Hello world"
+weekend();
 
-console.log(title.textContent);
+theme();
+setInterval(() => {
+  theme();
+}, 60000);
+
+const savedCity = localStorage.getItem("city") || "تهران";
+search.value = savedCity;
+searchCity(savedCity);
