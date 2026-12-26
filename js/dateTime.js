@@ -1,5 +1,5 @@
 import { weekendTitle } from "./callTags.js";
-export const dateTiteleShow = () => {
+export const dateTitleShow = () => {
   const date = new Date();
   const formatter = new Intl.DateTimeFormat("fa-IR", {
     calendar: "persian",

@@ -6,7 +6,6 @@ export const createOption = (cityName) => {
   createLi.classList.add("li", "option");
   suggestions.append(createLi);
   createLi.addEventListener("click", () => {
-    search.value = "";
     search.value = cityName;
     localStorage.setItem("city", cityName);
     searchCity(cityName);

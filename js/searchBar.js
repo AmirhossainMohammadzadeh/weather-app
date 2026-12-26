@@ -1,16 +1,11 @@
-import {
-  createOption,
-  darkBackground,
-  search,
-  suggestions,
-} from "./createSuggestion.js";
+import { createOption } from "./createSuggestion.js";
+import { darkBackground, search, suggestions } from "./callTags.js";
 let timer2;
 const cities = ["بیرجند", "تهران", "ایلام", "مشهد"];
 
 search.addEventListener("input", () => {
   const searchValue = search.value.trim();
   suggestions.innerHTML = "";
-  createOption(searchValue);
   let filteredCities = cities.filter((cityName) => {
     return cityName.includes(searchValue);
   });
@@ -18,7 +13,7 @@ search.addEventListener("input", () => {
     createOption(cityName);
   });
 });
-search.addEventListener("keypress", () => {});
+// search.addEventListener("keypress", () => {});
 
 search.addEventListener("click", () => {
   suggestions.hidden = false;

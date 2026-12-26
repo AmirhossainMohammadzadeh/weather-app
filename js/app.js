@@ -1,8 +1,8 @@
-import { dateTiteleShow as weekend } from "./dateTime.js";
+import { dateTitleShow as weekend } from "./dateTime.js";
 import { searchCity } from "./searchCity.js";
 import { theme } from "./theme.js";
 import { search } from "./callTags.js";
-
+import "./searchBar.js";
 
 weekend();
 
@@ -13,5 +13,4 @@ setInterval(() => {
 
 const savedCity = localStorage.getItem("city") || "تهران";
 search.value = savedCity;
-search.placeholder = savedCity;
 searchCity(savedCity);
